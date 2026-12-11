@@ -1,9 +1,31 @@
 package net.lenni0451.games;
 
-public class Main {
+import net.lenni0451.rivet.Rivet;
+import net.lenni0451.rivet.backend.AssetLoader;
+import net.lenni0451.rivet.backend.awt.AWTApplication;
+import net.lenni0451.rivet.backend.awt.text.AWTFont;
+import net.lenni0451.rivet.backend.text.Font;
+import net.lenni0451.rivet.component.impl.Label;
+
+public class Main extends AWTApplication {
 
     public static void main(String[] args) {
-        System.out.println("Hello");
+        new Main().run();
+    }
+
+
+    public Main() {
+        super("Games", 600, 700);
+    }
+
+    @Override
+    public Font createFont(final AssetLoader assetLoader) {
+        return new AWTFont(new java.awt.Font(null));
+    }
+
+    @Override
+    public void init(final Rivet rivet) {
+        rivet.root().add(new Label("Hello"));
     }
 
 }

@@ -1,10 +1,13 @@
 [versions]
+rivet = "0.0.4-20261209.224927-5"
 
 [libraries]
 findbugs = { module = "com.google.code.findbugs:jsr305", version = "3.0.2" }
 jetbrainsAnnotations = { module = "org.jetbrains:annotations", version = "26.1.0" }
 lombok = { module = "org.projectlombok:lombok", version = "1.18.48" }
-rivet = { module = "net.lenni0451.rivet:core", version = "0.0.4-20261209.224927-5" }
+
+rivet = { module = "net.lenni0451.rivet:core", version.ref = "rivet" }
+rivet-backend-awt = { module = "net.lenni0451.rivet:backend-awt", version.ref = "rivet" }
 
 [bundles]
 
