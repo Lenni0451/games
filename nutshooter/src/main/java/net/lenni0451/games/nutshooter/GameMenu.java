@@ -14,6 +14,7 @@ import net.lenni0451.rivet.input.keyboard.KeyEvent;
 import net.lenni0451.rivet.input.mouse.MouseButton;
 import net.lenni0451.rivet.input.mouse.MouseButtonEvent;
 import net.lenni0451.rivet.input.mouse.MouseMoveEvent;
+import net.lenni0451.rivet.math.Point;
 import net.lenni0451.rivet.math.Rectangle;
 import net.lenni0451.rivet.math.Size;
 import net.lenni0451.rivet.text.model.TextOrigin;
@@ -87,7 +88,7 @@ public class GameMenu extends Component {
         });
 
         this.tickBullets(renderer, frameDelta);
-        this.tickPlayer(renderer, frameDelta);
+        this.tickPlayer(renderer, size, frameDelta);
         this.tickEnemies(renderer, size, frameDelta);
         this.checkCollisions(size);
     }
@@ -101,7 +102,7 @@ public class GameMenu extends Component {
         }
     }
 
-    private void tickPlayer(final Renderer renderer, final float frameDelta) {
+    private void tickPlayer(final Renderer renderer, final Size size, final float frameDelta) {
         float moveX = 0;
         float moveY = 0;
         if (this.pressedDirections.contains(Direction.UP)) moveY -= 1;
@@ -110,6 +111,36 @@ public class GameMenu extends Component {
         if (this.pressedDirections.contains(Direction.RIGHT)) moveX += 1;
         this.player.move(moveX, moveY, frameDelta);
         this.player.render(renderer);
+
+        if (this.player.x() < 0) {
+            this.player.x(size.width());
+        } else if (this.player.x() > size.width()) {
+            this.player.x(0);
+        }
+        if (this.player.y() < 0) {
+            this.player.y(size.height());
+        } else if (this.player.y() > size.height()) {
+            this.player.y(0);
+        }
+
+        List<Point> fakePlayers = new ArrayList<>();
+        if (this.player.x() < PlayerEntity.RADIUS + PlayerEntity.BARREL_LENGTH) {
+            fakePlayers.add(new Point(size.width() + this.player.x(), this.player.y()));
+        }
+        if (this.player.x() > size.width() - PlayerEntity.RADIUS - PlayerEntity.BARREL_LENGTH) {
+            fakePlayers.add(new Point(this.player.x() - size.width(), this.player.y()));
+        }
+        if (this.player.y() < PlayerEntity.RADIUS + PlayerEntity.BARREL_LENGTH) {
+            fakePlayers.add(new Point(this.player.x(), size.height() + this.player.y()));
+        }
+        if (this.player.y() > size.height() - PlayerEntity.RADIUS - PlayerEntity.BARREL_LENGTH) {
+            fakePlayers.add(new Point(this.player.x(), this.player.y() - size.height()));
+        }
+        for (Point fakePlayerPosition : fakePlayers) {
+            PlayerEntity fakePlayer = new PlayerEntity(fakePlayerPosition.x(), fakePlayerPosition.y());
+            fakePlayer.rotate(this.player.angle());
+            fakePlayer.render(renderer);
+        }
     }
 
     private void tickEnemies(final Renderer renderer, final Size size, final float frameDelta) {
