@@ -14,7 +14,7 @@ repositories {
 
 dependencies {
     rootProject.subprojects.forEach { subproject ->
-        if (subproject.name != "standalone") {
+        if (subproject.name.startsWith("game-")) {
             include subproject
         }
     }

@@ -14,4 +14,4 @@ rootProject.name = "games"
 include(":api")
 include(":standalone")
 
-include(":nutshooter")
+include(":game-nutshooter")
